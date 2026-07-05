@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A K M Munzurul Hasan — Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal: #0D7C66;
+  --teal-light: #11A88A;
+  --amber: #F7A72B;
+  --navy: #2B4C7E;
+  --coral: #E84855;
+  --mint: #F0F7F4;
+  --dark: #1A1A2E;
+  --white: #FFFFFF;
+  --gray-100: #F5F6F8;
+  --gray-200: #E8EAEF;
+  --gray-400: #9CA3AF;
+  --gray-600: #6B7280;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--dark);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Zebrafish stripe dividers ── */
+.stripe-divider {
+  display: flex;
+  height: 6px;
+  width: 100%;
+  gap: 0;
+}
+.stripe-divider span:nth-child(1) { flex: 3; background: var(--teal); }
+.stripe-divider span:nth-child(2) { flex: 1; background: var(--amber); }
+.stripe-divider span:nth-child(3) { flex: 2; background: var(--navy); }
+.stripe-divider span:nth-child(4) { flex: 1; background: var(--coral); }
+.stripe-divider span:nth-child(5) { flex: 4; background: var(--teal-light); }
+
+/* ── Navigation ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-200);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--teal);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amber);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--dark);
+  transition: 0.3s;
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--dark) 0%, #16213E 50%, var(--navy) 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,124,102,0.3) 0%, transparent 70%);
+  animation: pulse 8s ease-in-out infinite;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,167,43,0.15) 0%, transparent 70%);
+  animation: pulse 10s ease-in-out infinite reverse;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem 4rem;
+  color: var(--white);
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--amber);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--teal-light), var(--amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.75);
+  max-width: 640px;
+  margin-bottom: 2rem;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+}
+.hero-meta-item svg { width: 18px; height: 18px; opacity: 0.8; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.btn-primary {
+  background: var(--teal);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+.btn-outline {
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: var(--white);
+}
+.btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ── Section base ── */
+section { padding: 5rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--teal);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: var(--dark);
+}
+
+/* ── About ── */
+.about-section { background: var(--white); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.about-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--teal), var(--navy));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.about-photo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--teal), var(--amber), var(--coral), var(--navy));
+}
+.about-text p { margin-bottom: 1rem; color: var(--gray-600); font-size: 1rem; }
+.about-text p:first-of-type { color: var(--dark); font-size: 1.05rem; }
+.interests-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.tag {
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1.5px solid var(--gray-200);
+  color: var(--dark);
+  transition: all 0.2s;
+}
+.tag:hover { border-color: var(--teal); color: var(--teal); background: rgba(13,124,102,0.05); }
+
+/* ── Education ── */
+.education-section { background: var(--gray-100); }
+.edu-timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+.edu-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: 12px;
+  border-left: 4px solid var(--teal);
+  transition: transform 0.2s;
+}
+.edu-item:hover { transform: translateX(4px); }
+.edu-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  padding-top: 0.15rem;
+}
+.edu-details h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem; }
+.edu-details .school { color: var(--teal); font-weight: 500; font-size: 0.95rem; }
+.edu-details .location { color: var(--gray-400); font-size: 0.85rem; margin-top: 0.2rem; }
+
+/* ── Research Experience ── */
+.research-section { background: var(--white); }
+.research-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+.research-card {
+  padding: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(13,124,102,0.03) 0%, rgba(43,76,126,0.03) 100%);
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s;
+}
+.research-card:hover { border-color: var(--teal); box-shadow: 0 8px 30px rgba(13,124,102,0.08); }
+.research-card .rc-institution {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.research-card .rc-location { font-size: 0.85rem; color: var(--gray-400); margin-bottom: 0.75rem; }
+.research-card .rc-role { font-weight: 600; color: var(--teal); margin-bottom: 0.35rem; }
+.research-card .rc-title { color: var(--gray-600); font-size: 0.95rem; font-style: italic; margin-bottom: 0.35rem; }
+.research-card .rc-supervisors { font-size: 0.85rem; color: var(--gray-400); }
+
+/* ── Publications ── */
+.publications-section { background: var(--gray-100); }
+.pub-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.pub-stat {
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: 12px;
+  text-align: center;
+}
+.pub-stat .number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--teal);
+}
+.pub-stat .label { font-size: 0.8rem; color: var(--gray-600); margin-top: 0.25rem; }
+
+.pub-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.pub-tab {
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--gray-200);
+  background: var(--white);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pub-tab.active, .pub-tab:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+
+.pub-list { display: flex; flex-direction: column; gap: 1rem; }
+.pub-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--white);
+  border-radius: 12px;
+  transition: all 0.2s;
+  align-items: start;
+}
+.pub-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.pub-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--white);
+  background: var(--teal);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pub-num.amber { background: var(--amber); }
+.pub-num.navy { background: var(--navy); }
+.pub-content .pub-title { font-weight: 600; font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.3rem; }
+.pub-content .pub-authors { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 0.25rem; }
+.pub-content .pub-journal { font-size: 0.85rem; color: var(--teal); font-style: italic; }
+.pub-content .pub-status { 
+  display: inline-block; 
+  font-size: 0.7rem; 
+  font-weight: 600; 
+  padding: 0.15rem 0.5rem; 
+  border-radius: 4px; 
+  margin-left: 0.5rem;
+}
+.status-published { background: rgba(13,124,102,0.1); color: var(--teal); }
+.status-review { background: rgba(247,167,43,0.15); color: #C48520; }
+.status-prep { background: rgba(43,76,126,0.1); color: var(--navy); }
+
+/* ── Teaching ── */
+.teaching-section { background: var(--white); }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.course-card {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--gray-100);
+  border-top: 4px solid var(--amber);
+  transition: all 0.2s;
+}
+.course-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+.course-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; }
+.course-card .course-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--teal);
+  margin-bottom: 0.5rem;
+}
+.course-card .course-period { font-size: 0.8rem; color: var(--gray-400); }
+
+/* ── Gallery ── */
+.gallery-section { background: var(--gray-100); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.gallery-item {
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 1rem;
+}
+.gp-1 { background: linear-gradient(135deg, #0D7C66, #11A88A); }
+.gp-2 { background: linear-gradient(135deg, #2B4C7E, #3D6FB4); }
+.gp-3 { background: linear-gradient(135deg, #E84855, #F06C77); }
+.gp-4 { background: linear-gradient(135deg, #F7A72B, #F9C26B); }
+.gp-5 { background: linear-gradient(135deg, #1A1A2E, #2B4C7E); }
+.gp-6 { background: linear-gradient(135deg, #0D7C66, #2B4C7E); }
+.gallery-item .overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover .overlay { opacity: 1; }
+
+.gallery-upload-note {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: 12px;
+  border: 2px dashed var(--gray-200);
+  text-align: center;
+  color: var(--gray-400);
+  font-size: 0.9rem;
+}
+
+/* ── Awards ── */
+.awards-section { background: var(--white); }
+.awards-list { display: flex; flex-direction: column; gap: 1rem; }
+.award-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: var(--gray-100);
+  align-items: start;
+}
+.award-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+.award-text { font-size: 0.9rem; color: var(--gray-600); }
+.award-text strong { color: var(--dark); }
+
+/* ── Skills ── */
+.skills-section { background: var(--gray-100); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.skill-group {
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: 12px;
+}
+.skill-group h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.skill-group h3 .dot { width: 8px; height: 8px; border-radius: 50%; }
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.skill-list li { font-size: 0.85rem; color: var(--gray-600); padding-left: 1rem; position: relative; }
+.skill-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal); }
+
+/* ── Footer ── */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.6);
+  padding: 3rem 2rem;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-links a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--amber); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--gray-200);
+    gap: 1rem;
+  }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 220px; }
+  .edu-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .hero-content { padding-top: 5rem; }
+  .pub-item { grid-template-columns: 1fr; }
+  .pub-num { margin-bottom: -0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">A K M Munzurul Hasan</a>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about" onclick="this.closest('.nav-links').classList.remove('open')">About</a></li>
+      <li><a href="#research" onclick="this.closest('.nav-links').classList.remove('open')">Research</a></li>
+      <li><a href="#publications" onclick="this.closest('.nav-links').classList.remove('open')">Publications</a></li>
+      <li><a href="#teaching" onclick="this.closest('.nav-links').classList.remove('open')">Teaching</a></li>
+      <li><a href="#gallery" onclick="this.closest('.nav-links').classList.remove('open')">Gallery</a></li>
+      <li><a href="#awards" onclick="this.closest('.nav-links').classList.remove('open')">Awards</a></li>
+      <li><a href="#contact" onclick="this.closest('.nav-links').classList.remove('open')">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">PhD Candidate · Aquatic Toxicology</div>
+    <h1>A K M Munzurul<br><span class="highlight">Hasan</span></h1>
+    <p class="hero-subtitle">
+      Investigating the neurobehavioural toxicity of bisphenol compounds in zebrafish- bridging molecular mechanisms with ecological health at the intersection of toxicology, neuroscience, and environmental biology.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        University of Saskatchewan
+      </div>
+      <div class="hero-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Saskatoon, SK, Canada
+      </div>
+      <div class="hero-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        munzurul.hasan@usask.ca; munzurul.hasan90@gmail.com
+      </div>
+    </div>
+    <div class="hero-links">
+      <a href="mailto:munzurul.hasan@usask.ca" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="#publications" class="btn-outline">View Publications</a>
+      <a href="#" class="btn-outline">Google Scholar</a>
+      <a href="#" class="btn-outline">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- About -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <div class="section-title">Researcher & Scientist</div>
+    <div class="about-grid">
+      <div class="about-photo">
+        <div> <img src="images/Munzurul_Photo.jpg" alt="A K M Munzurul Hasan"> </div>
+      </div>
+      <div class="about-text">
+        <p>I am a PhD candidate in the Department of Biology at the University of Saskatchewan, working under the supervision of Drs. Douglas P. Chivers and Som Niyogi. My research focuses on the neurobehavioural toxicity of Bisphenol S in zebrafish (<em>Danio rerio</em>), exploring how endocrine-disrupting chemicals alter brain function and behaviour across generations.</p>
+        <p>I was also a Research Fellow at Harvard University's Engert Lab, where I investigated the effects of perfluorononanoic acid (PFNA) on decision-making in larval zebrafish. My work integrates behavioural assays, molecular biology, and bioinformatics to understand the mechanisms behind contaminant-driven neurotoxicity.</p>
+        <p>With expertise spanning fish husbandry, behavioural neuroscience, RT-qPCR, histology, immunohistochemistry, and confocal microscopy, I bring a multidisciplinary lens to environmental toxicology.</p>
+        <div class="interests-tags">
+          <span class="tag">Neurotoxicology</span>
+          <span class="tag">Bisphenol Compounds</span>
+          <span class="tag">Zebrafish Models</span>
+          <span class="tag">Behavioural Neuroscience</span>
+          <span class="tag">Epigenetics</span>
+          <span class="tag">Endocrine Disruption</span>
+          <span class="tag">Aquatic Toxicology</span>
+          <span class="tag">PFAS</span>
+          <span class="tag">Microplastics</span>
+          <span class="tag">Transcriptomics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Education -->
+<section class="education-section" id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <div class="section-title">Academic Background</div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-year">2022 — 2026</div>
+        <div class="edu-details">
+          <h3>PhD Candidate, Biology</h3>
+          <div class="school">University of Saskatchewan</div>
+          <div class="location">Saskatchewan, Canada</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2020 — 2022</div>
+        <div class="edu-details">
+          <h3>M.Sc. in Boreal Ecosystems and Agricultural Sciences</h3>
+          <div class="school">Memorial University of Newfoundland</div>
+          <div class="location">Newfoundland and Labrador, Canada</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2014 — 2016</div>
+        <div class="edu-details">
+          <h3>M.Sc. in Fish Biology and Genetics</h3>
+          <div class="school">Sylhet Agricultural University</div>
+          <div class="location">Sylhet, Bangladesh</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2010 — 2014</div>
+        <div class="edu-details">
+          <h3>B.Sc. in Fisheries</h3>
+          <div class="school">Sylhet Agricultural University</div>
+          <div class="location">Sylhet, Bangladesh</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Research -->
+<section class="research-section" id="research">
+  <div class="section-inner">
+    <div class="section-label">Research Experience</div>
+    <div class="section-title">Where I've Worked</div>
+    <div class="research-cards">
+      <div class="research-card">
+        <div class="rc-institution">Harvard University</div>
+        <div class="rc-location">Cambridge, MA, USA · Nov 2025 – Apr 2026</div>
+        <div class="rc-role">Research Fellow — Engert Lab, Dept. of Molecular and Cellular Biology</div>
+        <div class="rc-title">Effects of perfluorononanoic acid (PFNA) on decision-making in larval zebrafish</div>
+        <div class="rc-supervisors">Supervisor: Florian Engert</div>
+      </div>
+      <div class="research-card">
+        <div class="rc-institution">University of Saskatchewan</div>
+        <div class="rc-location">Saskatchewan, Canada · Sept 2022 – Present</div>
+        <div class="rc-role">Graduate Research Assistant — Department of Biology</div>
+        <div class="rc-title">Neurobehavioural toxicity of Bisphenol S in zebrafish (Danio rerio)</div>
+        <div class="rc-supervisors">Supervisors: Douglas P. Chivers &amp; Som Niyogi</div>
+      </div>
+      <div class="research-card">
+        <div class="rc-institution">Memorial University of Newfoundland</div>
+        <div class="rc-location">Newfoundland and Labrador, Canada · Sept 2020 – Aug 2022</div>
+        <div class="rc-role">Graduate Research Assistant</div>
+        <div class="rc-title"></div>
+        <div class="rc-supervisors">Supervisor: Morteza Haghiri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Publications -->
+<section class="publications-section" id="publications">
+  <div class="section-inner">
+    <div class="section-label">Publications</div>
+    <div class="section-title">Selected Works</div>
+    
+    <div class="pub-stats">
+      <div class="pub-stat"><div class="number">20</div><div class="label">Journal Articles</div></div>
+      <div class="pub-stat"><div class="number">2</div><div class="label">Book Chapters</div></div>
+      <div class="pub-stat"><div class="number">4</div><div class="label">In Preparation</div></div>
+      <div class="pub-stat"><div class="number">14</div><div class="label">Conference Presentations</div></div>
+    </div>
+
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-num">1</div>
+        <div class="pub-content">
+          <div class="pub-title">Bisphenol S causes deficits in social behaviour by disrupting serotonergic and BDNF-CREB1 signaling pathways</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Rachamalla, M., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">bioRxiv (2026) <span class="pub-status status-published">Preprint</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">2</div>
+        <div class="pub-content">
+          <div class="pub-title">A critical review of the epigenetic effect of Bisphenols in animal models</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Biswas, S., Boyd, R.I., Wu, T., Martyniuk, C.J., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Journal of Hazardous Materials Advances (2026) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">3</div>
+        <div class="pub-content">
+          <div class="pub-title">Parental Bisphenol S exposure induces oxidative stress and disrupts serotonergic and cholinergic neurotransmission in zebrafish offspring</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Rachamalla, M., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Ecotoxicology and Environmental Safety, 319, 120307 (2026) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">4</div>
+        <div class="pub-content">
+          <div class="pub-title">Embryonic exposure to Bisphenol S causes long-term neurobehavioural alterations in adult zebrafish (Danio rerio)</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Rachamalla, M., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Aquatic Toxicology, 107849 (2026) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">5</div>
+        <div class="pub-content">
+          <div class="pub-title">Developmental exposure to Bisphenol S causes neurobehavioural deficits in larval zebrafish (Danio rerio)</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Rachamalla, M., Uddin, M.H., Putnala, S.K., Krol, E.S., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Aquatic Toxicology, 107701 (2026) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">6</div>
+        <div class="pub-content">
+          <div class="pub-title">Bisphenol S toxicity in zebrafish: Endocrine, neurobehavioural, and metabolic disruptions</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Environmental Toxicology and Pharmacology, 104959 (2026) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">7</div>
+        <div class="pub-content">
+          <div class="pub-title">A comprehensive review on the neurobehavioural effects of bisphenol compounds and the underlying molecular mechanisms in zebrafish</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Martyniuk, C.J., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Comparative Biochemistry and Physiology Part C, 110228 (2025) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">8</div>
+        <div class="pub-content">
+          <div class="pub-title">Mechanistic insights into microplastic-induced reproductive toxicity in aquatic organisms: A comprehensive review</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Hossain, M.F., Uddin, M., et al.</div>
+          <div class="pub-journal">Aquatic Toxicology, 107478 (2025) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">9</div>
+        <div class="pub-content">
+          <div class="pub-title">A review of the neurobehavioural, physiological, and reproductive toxicity of microplastics in fishes</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Hamed, M., Hasan, J., Martyniuk, C.J., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Ecotoxicology and Environmental Safety, 282, 116712 (2024) <span class="pub-status status-published">Published</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num amber">10</div>
+        <div class="pub-content">
+          <div class="pub-title">Circadian and developmental modulation of attentional switching during sensorimotor decision-making in larval zebrafish</div>
+          <div class="pub-authors"><strong>Hasan, A.K.M.M.*</strong>, Krishnan, K., Martyniuk, C., Bind, M.A., Engert, F., Niyogi, S., &amp; Chivers, D.P.</div>
+          <div class="pub-journal">Target: Nature Communications <span class="pub-status status-prep">In Preparation</span></div>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align: center; margin-top: 2rem; color: var(--gray-400); font-size: 0.9rem;">
+      Showing 10 of 20+ publications · <a href="#" style="color: var(--teal);">View full list on Google Scholar →</a>
+    </p>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Teaching -->
+<section class="teaching-section" id="teaching">
+  <div class="section-inner">
+    <div class="section-label">Teaching</div>
+    <div class="section-title">Courses</div>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-code">TOX-301</div>
+        <h3>Environmental Toxicology</h3>
+        <div class="course-period">Teaching Assistant · Jan 2023 – Present (Winter term)</div>
+      </div>
+      <div class="course-card">
+        <div class="course-code">BIOL 121</div>
+        <h3>The Diversity of Life</h3>
+        <div class="course-period">Teaching Assistant · Jan 2024 – Present (Winter &amp; Fall)</div>
+      </div>
+      <div class="course-card">
+        <div class="course-code">BIOL 102.3</div>
+        <h3>Nature for Engineering</h3>
+        <div class="course-period">Teaching Assistant · Fall 2024 – Fall 2025</div>
+      </div>
+      <div class="course-card">
+        <div class="course-code">BIOL 224</div>
+        <h3>Animal Body Systems</h3>
+        <div class="course-period">Teaching Assistant · Fall 2022 – Fall 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Gallery -->
+<section class="gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="section-label">Lab Gallery</div>
+    <div class="section-title">Photos &amp; Videos</div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder gp-1">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Lab Photo 1
+        </div>
+        <div class="overlay">Zebrafish facility</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder gp-2">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Lab Photo 2
+        </div>
+        <div class="overlay">Behavioural assay setup</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder gp-3">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Video 1
+        </div>
+        <div class="overlay">Experiment recording</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder gp-4">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Lab Photo 3
+        </div>
+        <div class="overlay">Confocal microscopy</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder gp-5">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Lab Photo 4
+        </div>
+        <div class="overlay">Conference presentation</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder gp-6">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Video 2
+        </div>
+        <div class="overlay">Lab tour</div>
+      </div>
+    </div>
+    <div class="gallery-upload-note">
+      📸 Replace the placeholders above with your own lab photos and videos.<br>
+      <em>Supports images (JPG, PNG) and embedded videos (YouTube, Vimeo).</em>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Awards -->
+<section class="awards-section" id="awards">
+  <div class="section-inner">
+    <div class="section-label">Awards &amp; Honors</div>
+    <div class="section-title">Recognition</div>
+    <div class="awards-list">
+      <div class="award-item">
+        <div class="award-icon">🏆</div>
+        <div class="award-text"><strong>Mitacs Globalink Research Award</strong> - International collaborative research at Harvard University, 2026</div>
+      </div>
+   <div class="award-item">
+        <div class="award-icon">🏆</div>
+        <div class="award-text"><strong>SETAC YES Meeting Travel Grants</strong> - SETAC 14th Young Environmental Scientists Meeting, Columbia, South Carolina, USA</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🥇</div>
+        <div class="award-text"><strong>Life &amp; Health Sciences Research Expo Award: Sustainability &amp; Planet</strong> - University of Saskatchewan, May 2025</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🎯</div>
+        <div class="award-text"><strong>SOT Graduate Student Travel Support Award</strong> - 2025 SOT Annual Meeting and ToxExpo, Florida</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">⭐</div>
+        <div class="award-text"><strong>Outstanding Reviewer Award 2024</strong> - Environmental Science: Processes &amp; Impacts</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🏅</div>
+        <div class="award-text"><strong>Best Oral Presentation Award </strong> - Graduate Student Symposium, Dept. of Biology, University of Saskatchewan, 2024</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🏅</div>
+        <div class="award-text"><strong>Best Oral Presentation Award </strong> - 23rd Aldrich Interdisciplinary Conference, Memorial University of Newfoundland, 2022</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🎓</div>
+        <div class="award-text"><strong>University Graduate Scholarships &amp; Teaching Fellowships </strong> University of Saskatchewan, 2022 - Present</div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🌏</div>
+        <div class="award-text"><strong>CSC Scholarship </strong> - South China Agricultural University, China, 2019-2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Skills -->
+<section class="skills-section" id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3><span class="dot" style="background: var(--teal);"></span> Behavioural Assays</h3>
+        <ul class="skill-list">
+          <li>Optomotor Response (OMR)</li>
+          <li>Dot-Motion Decision-Making</li>
+          <li>Thigmotaxis &amp; Light/Dark Preference</li>
+          <li>Novel Tank Exploration</li>
+          <li>Touch-Evoked Response</li>
+          <li>Shoaling &amp; Social Preference</li>
+          <li>Novel Object Recognition</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3><span class="dot" style="background: var(--coral);"></span> Molecular Techniques</h3>
+        <ul class="skill-list">
+          <li>RT-qPCR</li>
+          <li>ELISA</li>
+          <li>Histology</li>
+          <li>Immunohistochemistry</li>
+          <li>Transcriptomics &amp; Bioinformatics</li>
+          <li>Molecular Docking</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3><span class="dot" style="background: var(--amber);"></span> Microscopy</h3>
+        <ul class="skill-list">
+          <li>Confocal Laser Scanning (LSM880)</li>
+          <li>Leica Stellaris 5</li>
+          <li>Widefield Fluorescence (Zeiss AxioPlan)</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3><span class="dot" style="background: var(--navy);"></span> Computational</h3>
+        <ul class="skill-list">
+          <li>Python (Behavioural Analysis)</li>
+          <li>GraphPad Prism</li>
+          <li>Minitab &amp; SPSS</li>
+          <li>Network Analysis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Contact / Footer -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">A K M Munzurul Hasan</div>
+      <p style="font-size: 0.85rem;">Department of Biology · University of Saskatchewan<br>
+      Saskatoon, SK, Canada</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:munzurul.hasan@usask.ca">Email</a>
+      <a href="#">Google Scholar</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">ORCID</a>
+      <a href="#">ResearchGate</a>
+    </div>
+  </div>
+  <div style="max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.3);">
+    © 2026 A K M Munzurul Hasan. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Intersection Observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section').forEach(section => {
+  section.style.opacity = '0';
+  section.style.transform = 'translateY(20px)';
+  section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(section);
+});
+
+// Hero always visible
+document.querySelector('.hero').style.opacity = '1';
+document.querySelector('.hero').style.transform = 'translateY(0)';
+</script>
+
+</body>
+</html>
